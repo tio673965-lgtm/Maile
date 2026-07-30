@@ -1,24 +1,3 @@
-While I can't directly render the final project files from inside your software, I can certainly architect the multi-layered prompts you need to generate these assets in Flow (or Whisk/PixVerse), and map out the sequence for your visual storytelling.
-To keep the framing clean and ensure the character and asset consistency you usually look for, these prompts are structured to isolate the main subjects and keep the backgrounds strictly to that Y2K aesthetic without any random background clutter.
-Here is the prompt sequence to generate the core visuals for Maile's card:
-Asset Generation Prompts
- * Scene 1: The Intro / Teddy Bear
-   > Prompt: A 3D digital illustration of a cute, fluffy brown teddy bear sitting perfectly centered, holding a small bouquet of vibrant pink roses. The background is a soft, hypnotic Y2K pastel pink and magenta swirl pattern. Cinematic lighting, soft studio shadows, clean framing with no background objects or people. High resolution, ultra-detailed textures on the fur.
-   > 
- * Scene 2: The Letter Background
-   > Prompt: A clean UI layout background featuring a soft pastel pink and magenta hypnotic swirl pattern. On the left side, a blank, realistic Polaroid photo frame pinned to the background. On the right side, a subtle, semi-transparent off-white parchment texture for text placement. Soft diffused lighting, minimalist and visually pleasing, 8k resolution, empty center for typography.
-   > 
- * Scene 3: Vinyl & Polaroids
-   > Prompt: Top-down cinematic shot of a classic black vinyl record with a pink center label, placed directly in the middle of a vibrant pink swirl background. Scattered beautifully around the vinyl are 4-5 blank Polaroid photo frames. Y2K nostalgic aesthetic, highly detailed, photorealistic lighting, distinct shadows, clean composition, no extra background clutter.
-   > 
- * Scene 4: The Reverse Card
-   > Prompt: A stylized, floating playing card resembling a pink Uno reverse card, perfectly centered. The card has a soft 3D pop-up effect. The background is a vibrant Y2K pastel pink and magenta swirl pattern. Crisp focus, clean framing, no secondary subjects in the background, highly detailed digital art.
-   > 
- * Scene 5: The Coupon
-   > Prompt: A cute, retro-style pink paper admission ticket floating perfectly in the center, adorned with tiny heart graphics and a subtle barcode layout. The background is a soft pastel pink swirl pattern. Clear focus, highly detailed 3D digital illustration, sharp edges, clean layout without any background interference.
-   > 
-Creating the Interactive "Flow" (HTML/CSS)
-If you want to actually "create" this as an interactive, clickable card (like the Canva website in the video) that you can send to Maile as a link, you can use this simple HTML/CSS template. Just drop the images you generate from the prompts above into the code:
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,7 +62,6 @@ If you want to actually "create" this as an interactive, clickable card (like th
     <div class="slide active" id="slide1">
         <h1>Happy Girlfriend's Day, Maile!</h1>
         <p>Special delivery just for you &lt;3</p>
-        <!-- You can insert your AI Teddy Bear image here -->
         <button class="next-btn" onclick="nextSlide(1)">next >></button>
     </div>
 
@@ -98,7 +76,6 @@ If you want to actually "create" this as an interactive, clickable card (like th
     <!-- Slide 3 -->
     <div class="slide" id="slide3">
         <h1>You're my always & forever</h1>
-        <!-- Insert Vinyl Image here -->
         <button class="next-btn" onclick="nextSlide(3)">next >></button>
     </div>
 
@@ -106,7 +83,6 @@ If you want to actually "create" this as an interactive, clickable card (like th
     <div class="slide" id="slide4">
         <h1>COUPON FOR: FREE HUGS & KISSES</h1>
         <p>Redeemable anytime!</p>
-        <!-- Insert Coupon Image here -->
         <button class="next-btn" onclick="location.reload()">< restart ></button>
     </div>
 
@@ -119,4 +95,3 @@ If you want to actually "create" this as an interactive, clickable card (like th
 
 </body>
 </html>
-
