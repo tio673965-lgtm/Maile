@@ -1,0 +1,122 @@
+While I can't directly render the final project files from inside your software, I can certainly architect the multi-layered prompts you need to generate these assets in Flow (or Whisk/PixVerse), and map out the sequence for your visual storytelling.
+To keep the framing clean and ensure the character and asset consistency you usually look for, these prompts are structured to isolate the main subjects and keep the backgrounds strictly to that Y2K aesthetic without any random background clutter.
+Here is the prompt sequence to generate the core visuals for Maile's card:
+Asset Generation Prompts
+ * Scene 1: The Intro / Teddy Bear
+   > Prompt: A 3D digital illustration of a cute, fluffy brown teddy bear sitting perfectly centered, holding a small bouquet of vibrant pink roses. The background is a soft, hypnotic Y2K pastel pink and magenta swirl pattern. Cinematic lighting, soft studio shadows, clean framing with no background objects or people. High resolution, ultra-detailed textures on the fur.
+   > 
+ * Scene 2: The Letter Background
+   > Prompt: A clean UI layout background featuring a soft pastel pink and magenta hypnotic swirl pattern. On the left side, a blank, realistic Polaroid photo frame pinned to the background. On the right side, a subtle, semi-transparent off-white parchment texture for text placement. Soft diffused lighting, minimalist and visually pleasing, 8k resolution, empty center for typography.
+   > 
+ * Scene 3: Vinyl & Polaroids
+   > Prompt: Top-down cinematic shot of a classic black vinyl record with a pink center label, placed directly in the middle of a vibrant pink swirl background. Scattered beautifully around the vinyl are 4-5 blank Polaroid photo frames. Y2K nostalgic aesthetic, highly detailed, photorealistic lighting, distinct shadows, clean composition, no extra background clutter.
+   > 
+ * Scene 4: The Reverse Card
+   > Prompt: A stylized, floating playing card resembling a pink Uno reverse card, perfectly centered. The card has a soft 3D pop-up effect. The background is a vibrant Y2K pastel pink and magenta swirl pattern. Crisp focus, clean framing, no secondary subjects in the background, highly detailed digital art.
+   > 
+ * Scene 5: The Coupon
+   > Prompt: A cute, retro-style pink paper admission ticket floating perfectly in the center, adorned with tiny heart graphics and a subtle barcode layout. The background is a soft pastel pink swirl pattern. Clear focus, highly detailed 3D digital illustration, sharp edges, clean layout without any background interference.
+   > 
+Creating the Interactive "Flow" (HTML/CSS)
+If you want to actually "create" this as an interactive, clickable card (like the Canva website in the video) that you can send to Maile as a link, you can use this simple HTML/CSS template. Just drop the images you generate from the prompts above into the code:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Maile 🩷</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: repeating-radial-gradient(
+                circle at center,
+                #ffb6c1,
+                #ffb6c1 20px,
+                #ff69b4 20px,
+                #ff69b4 40px
+            );
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        h1 { color: #d81b60; font-size: 2.5em; margin-bottom: 10px; }
+        p { color: #333; font-size: 1.2em; line-height: 1.6; }
+        .next-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .next-btn:hover { background-color: #ad1457; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1 -->
+    <div class="slide active" id="slide1">
+        <h1>Happy Girlfriend's Day, Maile!</h1>
+        <p>Special delivery just for you &lt;3</p>
+        <!-- You can insert your AI Teddy Bear image here -->
+        <button class="next-btn" onclick="nextSlide(1)">next >></button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" id="slide2">
+        <p>I don't think I say this enough, but thank you for being you. Thank you for your love, your patience, your kindness, and for making my life brighter just by being in it.</p>
+        <p>You make even the simplest moments feel special, and every day with you reminds me how lucky I am to be yours.</p>
+        <p>Happy Girlfriend's Day, my beautiful Maile. Forever yours.</p>
+        <button class="next-btn" onclick="nextSlide(2)">next >></button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" id="slide3">
+        <h1>You're my always & forever</h1>
+        <!-- Insert Vinyl Image here -->
+        <button class="next-btn" onclick="nextSlide(3)">next >></button>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" id="slide4">
+        <h1>COUPON FOR: FREE HUGS & KISSES</h1>
+        <p>Redeemable anytime!</p>
+        <!-- Insert Coupon Image here -->
+        <button class="next-btn" onclick="location.reload()">< restart ></button>
+    </div>
+
+    <script>
+        function nextSlide(current) {
+            document.getElementById('slide' + current).classList.remove('active');
+            document.getElementById('slide' + (current + 1)).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
+
